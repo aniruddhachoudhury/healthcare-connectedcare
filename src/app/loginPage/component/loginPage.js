@@ -1277,7 +1277,7 @@ export default function LoginPage() {
       {/* Header */}
       <header>
         {/* <span className="font-bold text-xl">{t("platformTitle")}</span> */}
-        <Header></Header>
+        <Header isSignIn= {false}></Header>
       </header>
 
       {/* Main Content Area */}

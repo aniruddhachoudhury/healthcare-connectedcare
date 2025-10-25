@@ -7,7 +7,11 @@ import { useI18n } from "@/context/i18n-context";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-export function Header() {
+export function Header({ isSignIn }) {
+  let isSignInRequired = true;
+  if (isSignIn === false) {
+    isSignInRequired = false;
+  }
   const [location, setLocation] = useState("Fetching location...");
   const [deviceInfo, setDeviceInfo] = useState("");
   const { language, setLanguage, t } = useI18n();
@@ -46,7 +50,7 @@ export function Header() {
         </div>
 
         <nav className="hidden md:flex gap-6 text-sm font-medium">
-        <Link href="/" className="hover:text-primary">
+          <Link href="/" className="hover:text-primary">
             {t("home")}
           </Link>
           <Link href="#" className="hover:text-primary">
@@ -76,7 +80,9 @@ export function Header() {
             <option value="hi">हिंदी</option>
             <option value="bn">বাংলা</option>
           </select>
-          <Button onClick={onSignInAction}>{t("signIn")}</Button>
+          {isSignInRequired && (
+            <Button onClick={onSignInAction}>{t("signIn")}</Button>
+          )}
         </div>
       </div>
     </header>
