@@ -1159,6 +1159,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showRegister, setShowRegister] = useState(false);
   const [showChatModal, setShowChatModal] = useState(false);
+  const [isLogInSuccess, setIsLogInSuccess] = useState(false);
   const language = useLanguage();
 
   // Use custom translation hook
@@ -1206,8 +1207,10 @@ export default function LoginPage() {
           return;
       }
       handleUserSet(actualRole, mockName); // sets userRole and userName states
+      setIsLogInSuccess(true);
     } else {
       window.alert("Invalid credentials. Use demo/demo.");
+      setIsLogInSuccess(false);
     }
   };
 
@@ -1216,7 +1219,7 @@ export default function LoginPage() {
   // =================================================================
 
   // 1. Patient Dashboard (handles both patient_cancer and patient_diabetes)
-  if (userRole && userRole.startsWith("patient")) {
+  if (userRole && userRole.startsWith("patient") && isLogInSuccess) {
     return (
       <PatientDashboard
         t={t}
@@ -1228,7 +1231,7 @@ export default function LoginPage() {
     );
   }
 
-  if (userRole && userRole.startsWith("doctor")) {
+  if (userRole && userRole.startsWith("doctor") && isLogInSuccess) {
     return (
       <DoctorDashboard
         userName={userName}
@@ -1277,7 +1280,7 @@ export default function LoginPage() {
       {/* Header */}
       <header>
         {/* <span className="font-bold text-xl">{t("platformTitle")}</span> */}
-        <Header isSignIn= {false}></Header>
+        <Header isSignIn={false}></Header>
       </header>
 
       {/* Main Content Area */}
@@ -1314,11 +1317,13 @@ export default function LoginPage() {
                       <option value="">{t("login.role")}</option>
                       <option value="patient">👤 {t("roles.patient")}</option>
                       <option value="doctor">👨‍⚕️ {t("roles.doctor")}</option>
-                      <option value="nurse">👩‍⚕️ {t("roles.nurse")}</option>
-                      <option value="admin">🔧 {t("roles.admin")}</option>
-                      <option value="lab_tech">🔬 {t("roles.labTech")}</option>
+                      <option value="nurse">👩‍⚕️ {t("roles.asha_worker")}</option>
+                      <option value="admin">🔧 {t("roles.cloud_admin")}</option>
+                      <option value="lab_tech">
+                        🔬 {t("roles.diagnostic_center")}
+                      </option>
                       <option value="pharmacist">
-                        💊 {t("roles.pharmacist")}
+                        💊 {t("roles.pharmacy")}
                       </option>
                     </select>
                   </div>
@@ -1393,7 +1398,10 @@ export default function LoginPage() {
                     <span>{t("chat.email")}</span>
                   </div>
                 </div>
-                <button className="w-full py-2.5 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition-colors text-sm" onClick={() => setShowChatModal(true)}>
+                <button
+                  className="w-full py-2.5 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition-colors text-sm"
+                  onClick={() => setShowChatModal(true)}
+                >
                   {t("chat.startChat")}
                 </button>
               </div>
