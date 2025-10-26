@@ -6,11 +6,16 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/context/i18n-context";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Logout from "./logout";
 
-export function Header({ isSignIn }) {
+export function Header({ isSignIn, component, isLogout }) {
   let isSignInRequired = true;
+  let isLogOutRequired = false;
   if (isSignIn === false) {
     isSignInRequired = false;
+  }
+  if (isLogout === true) {
+    isLogOutRequired = true;
   }
   const [location, setLocation] = useState("Fetching location...");
   const [deviceInfo, setDeviceInfo] = useState("");
@@ -63,7 +68,7 @@ export function Header({ isSignIn }) {
             {t("security")}
           </Link> */}
         </nav>
-
+        {component && component}
         <div className="flex items-center gap-4">
           <div className="hidden sm:flex items-center gap-4 text-sm">
             <MapPin className="w-4 h-4 text-primary" />
@@ -83,6 +88,9 @@ export function Header({ isSignIn }) {
           {isSignInRequired && (
             <Button onClick={onSignInAction}>{t("signIn")}</Button>
           )}
+          {
+            isLogOutRequired && <Logout t = {t}></Logout>
+          }
         </div>
       </div>
     </header>
