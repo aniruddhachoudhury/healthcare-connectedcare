@@ -43,6 +43,8 @@ import {
   Star,
   ThumbsUp,
 } from "lucide-react";
+import { Header } from "@/components/header";
+import { useLanguage } from "@/lib/utils";
 // import { redirect, useRouter } from 'next/navigation';
 
 // =================================================================
@@ -825,60 +827,28 @@ const TopNav = ({
   currentProfile,
   familyProfiles,
   setProfileKey,
-  handleLogout,
 }) => (
-  <header className="fixed w-full bg-blue-600 text-white p-4 flex justify-between items-center shadow-lg z-30">
-    <h1 className="text-xl font-bold">{t("platformTitle")}</h1>
-
-    <div className="flex items-center space-x-6 text-sm">
-      {/* Profile Selector Dropdown */}
-      <div className="flex items-center space-x-2">
-        <User className="w-4 h-4" />
-        <select
-          value={currentProfile.key}
-          onChange={(e) => setProfileKey(e.target.value)}
-          className="bg-white text-blue-600 rounded-md p-1 cursor-pointer font-medium"
-        >
-          {familyProfiles.map((p) => (
-            <option key={p.key} value={p.key}>
-              {/* Display Translated Role : Fixed Name */}
-              {t(`profiles.${p.roleKey}`)}: {p.name}
-            </option>
-          ))}
-        </select>
-        <span className="text-white hidden lg:inline">
-          | ID: {currentProfile.id}
-        </span>
-      </div>
-
-      <div className="flex items-center space-x-2">
-        <MapPin className="w-4 h-4" />
-        <span>{currentProfile.location}</span>
-      </div>
-
-      {/* Language Selector */}
-      <div className="flex items-center space-x-2">
-        <Globe className="w-4 h-4" />
-        <select
-          value={language}
-          onChange={(e) => setLanguage(e.target.value)}
-          className="bg-white text-blue-600 rounded-md p-1 cursor-pointer font-medium"
-        >
-          <option value="en">English</option>
-          <option value="hi">हिंदी</option>
-          <option value="bn">বাংলা</option>
-        </select>
-      </div>
-
-      <button
-        onClick={handleLogout}
-        className="flex items-center bg-red-500 hover:bg-red-700 transition duration-150 p-2 rounded-full font-medium"
+  <div className="flex items-center space-x-6 text-sm">
+    {/* Profile Selector Dropdown */}
+    <div className="flex items-center space-x-2">
+      <User className="w-4 h-4" />
+      <select
+        value={currentProfile.key}
+        onChange={(e) => setProfileKey(e.target.value)}
+        className="bg-white text-blue-600 rounded-md p-1 cursor-pointer font-medium"
       >
-        <LogOut className="w-4 h-4 mr-1" />
-        {t("logout")}
-      </button>
+        {familyProfiles.map((p) => (
+          <option key={p.key} value={p.key}>
+            {/* Display Translated Role : Fixed Name */}
+            {t(`profiles.${p.roleKey}`)}: {p.name}
+          </option>
+        ))}
+      </select>
+      <span className=" hidden lg:inline">
+        | ID: {currentProfile.id}
+      </span>
     </div>
-  </header>
+  </div>
 );
 
 const Sidebar = ({ t, setRoute, currentRoute }) => {
@@ -2375,7 +2345,7 @@ const FallbackContent = ({ t, route }) => {
 // =================================================================
 
 export default function PatientDashboardApp() {
-  const [language, setLanguage] = useState("en");
+  const language = useLanguage() || "en";
   const [currentRoute, setCurrentRoute] = useState("home");
   const [currentProfileKey, setCurrentProfileKey] = useState("master");
   const [familyProfilesState, setFamilyProfilesState] =
@@ -2440,21 +2410,22 @@ export default function PatientDashboardApp() {
         return <FallbackContent t={t} route={currentRoute} />;
     }
   };
+  let component = (
+    <TopNav
+      t={t}
+      language={language}
+      setLanguage={handleSetLanguage}
+      setRoute={() => console.log("Simulated Logout")}
+      currentProfile={currentProfile}
+      familyProfiles={familyProfilesState}
+      setProfileKey={setCurrentProfileKey}
+    />
+  );
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50 font-sans">
       {/* Top Navigation Panel (Fixed) */}
-      <TopNav
-        t={t}
-        language={language}
-        setLanguage={handleSetLanguage}
-        setRoute={() => console.log("Simulated Logout")}
-        currentProfile={currentProfile}
-        familyProfiles={familyProfilesState}
-        setProfileKey={setCurrentProfileKey}
-        handleLogout={handleLogout}
-      />
-
+      <Header isSignIn={false} isLogout={true} component={component}></Header>
       <div className="flex flex-1 pt-16">
         {" "}
         {/* pt-16 to offset the fixed TopNav */}
